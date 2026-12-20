@@ -1,7 +1,7 @@
 namespace ffi_abi;
 
 import std;
-import .internal.core;
+import .internal.ffi_abi_core;
 
 struct AbiSpec {
     ok:          bool = false,
@@ -41,6 +41,6 @@ fn describe_abi(abi_id: i64, arg_count: i64) -> AbiSpec {
         return AbiSpec { ok: false, rc: 1, .. };
     }
     let spill = if arg_count > spec_int_regs { arg_count - spec_int_regs } else { 0 };
-    let frame = core::align_stack(shadow + spill * 8, align);
+    let frame = ffi_abi_core::align_stack(shadow + spill * 8, align);
     return AbiSpec { ok: true, rc: 0, int_regs: spec_int_regs, float_regs: flt, stack_align: align, red_zone: rz, spill_frame: frame };
 }
