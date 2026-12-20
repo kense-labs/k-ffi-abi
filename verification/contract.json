@@ -1,0 +1,8 @@
+{
+  "scope": "平台调用约定描述器，输出 SysV AMD64、Win64、AAPCS64 与 RISC-V 的整数/浮点寄存器槽位、栈对齐与红区字节数。",
+  "domain": "调用约定 ID -1..5 与请求栈参个数 0..5 共 42 组 ABI 描述与栈帧校验。",
+  "mutant": [
+    "    let spill = if arg_count > spec_int_regs { arg_count - spec_int_regs } else { 0 };",
+    "    let spill = arg_count;"
+  ]
+}
