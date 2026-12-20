@@ -10,5 +10,10 @@ fn main() {
     let bad = ffi_abi::describe_abi(9, 2);
     assert(!bad.ok && bad.rc == 1);
     assert(ffi_abi::abi_diagnostic(bad.rc) == "unsupported calling convention id");
+    assert(ffi_abi::abi_diagnostic(99) == "negative argument count");
+    let rv = ffi_abi::describe_abi(4, 10);
+    assert(rv.ok && rv.int_regs == 8 && rv.spill_frame == 16);
+    let neg = ffi_abi::describe_abi(1, -1);
+    assert(!neg.ok && neg.rc == 2);
     print("E2E OK");
 }
