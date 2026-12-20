@@ -1,6 +1,6 @@
 # k-ffi-abi
 
-K1029 · 调用约定描述 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1029 · 调用约定描述 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 平台调用约定描述器，输出 SysV AMD64、Win64、AAPCS64 与 RISC-V 的整数/浮点寄存器槽位、栈对齐与红区字节数。
 
@@ -11,7 +11,7 @@ K1029 · 调用约定描述 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ffi_abi;`：
 
 ```sh
-k add kense-labs/k-ffi-abi --version "^0.1.0"
+k add kense-labs/k-ffi-abi --version "^0.1.1"
 k lock
 k audit
 ```
