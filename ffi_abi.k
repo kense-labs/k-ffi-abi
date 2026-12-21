@@ -13,14 +13,14 @@ struct AbiSpec {
     spill_frame: i64  = 0,
 }
 
-fn abi_diagnostic(rc: i64) -> const u8[:] {
+inline fn abi_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported calling convention id"; }
     return "negative argument count";
 }
 
 // abi_id: 1=SysV-AMD64, 2=Win64, 3=AAPCS64, 4=RISCV64
-fn describe_abi(abi_id: i64, arg_count: i64) -> AbiSpec {
+inline fn describe_abi(abi_id: i64, arg_count: i64) -> AbiSpec {
     if arg_count < 0 {
         return AbiSpec { ok: false, rc: 2, .. };
     }
